@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ANRHPUB_THEME_VERSION', '2.48.0' );
+define( 'ANRHPUB_THEME_VERSION', '2.49.0' );
 define( 'ANRHPUB_THEME_DIR', get_template_directory() );
 define( 'ANRHPUB_THEME_URI', get_template_directory_uri() );
 
@@ -254,6 +254,22 @@ function anrhpub_enqueue_anrh_fr_design() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'anrhpub_enqueue_anrh_fr_design', 999 );
+
+/**
+ * Accueil : styles de la refonte (après la couche anrh.fr).
+ */
+function anrhpub_enqueue_home_design() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	wp_enqueue_style(
+		'anrhpub-home',
+		ANRHPUB_THEME_URI . '/assets/css/home.css',
+		array( 'anrhpub-anrh-fr' ),
+		ANRHPUB_THEME_VERSION
+	);
+}
+add_action( 'wp_enqueue_scripts', 'anrhpub_enqueue_home_design', 1000 );
 
 /**
  * Default custom logo from bundled asset.
