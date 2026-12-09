@@ -1,0 +1,926 @@
+/**
+ * Design « anrh.fr » — couche finale chargée après toutes les autres feuilles.
+ * Reprend la grammaire visuelle du site institutionnel anrh.fr :
+ * fond blanc, aubergine / prune, aplats pastel (lilas, rose, vert, jaune, turquoise),
+ * Luciole, titres très gras, arrondis 16 px, boutons pilule avec pastille flèche.
+ */
+
+:root {
+  /* Palette anrh.fr */
+  --anrh-base: #ffffff;
+  --anrh-aubergine: #573656;
+  --anrh-prune: #913b83;
+  --anrh-rose: #f7d3e2;
+  --anrh-lilas: #ece1f0;
+  --anrh-vert: #80ba2e;
+  --anrh-vert-clair: #dae8bf;
+  --anrh-jaune: #ffcb5f;
+  --anrh-turquoise: #afdddf;
+  --anrh-orange: #f56a10;
+  --anrh-glow: 0 0 32px 0 rgba(87, 54, 86, 0.4);
+  --anrh-glow-soft: 0 0 32px 0 rgba(145, 59, 131, 0.2);
+
+  /* Ré-alignement des jetons du thème */
+  --color-prune: var(--anrh-prune);
+  --color-aubergine: var(--anrh-aubergine);
+  --color-lilas: var(--anrh-lilas);
+  --color-orange: var(--anrh-orange);
+  --color-jaune: var(--anrh-jaune);
+  --color-creme: #ffffff;
+  --color-brand: var(--anrh-prune);
+  --color-brand-dark: var(--anrh-aubergine);
+  --color-brand-light: #b56aa8;
+  --color-accent: var(--anrh-prune);
+  --color-accent-hover: var(--anrh-aubergine);
+  --color-text: var(--anrh-aubergine);
+  --color-text-muted: #6e5a6d;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: #e4d6e8;
+  --color-ink: var(--anrh-aubergine);
+  --color-footer: var(--anrh-aubergine);
+
+  --font-body: "Luciole", Verdana, Geneva, Tahoma, sans-serif;
+  --font-title: "Luciole", Verdana, Geneva, sans-serif;
+  --font-accent: "Luciole", Verdana, sans-serif;
+
+  --radius: 16px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 16px;
+  --radius-xl: 32px;
+  --radius-pill: 40px;
+}
+
+/* ---------- Base ---------- */
+
+html body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--anrh-aubergine);
+  background: var(--anrh-base);
+  background-image: none;
+}
+
+body h1,
+body h2,
+body h3,
+body h4,
+body .hero__title,
+body .section-header h2,
+body .page-hero__title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--anrh-aubergine);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+body h1 { font-size: clamp(2.2rem, 4.6vw, 3.25rem); }
+body h2 { font-size: clamp(1.75rem, 3.4vw, 2.4rem); }
+body h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); }
+
+/* Mot mis en valeur dans les titres : prune, sans italique */
+body h1 em,
+body h2 em,
+body .title-duo__accent,
+body .hero__title em,
+body .section-header h2 em,
+body .home-hero__title em,
+body .home-newsletter__title em {
+  font-family: var(--font-title);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--anrh-prune);
+}
+
+body a {
+  color: var(--anrh-prune);
+}
+
+body a:hover {
+  color: var(--anrh-aubergine);
+}
+
+body :focus-visible {
+  outline: 3px solid var(--anrh-prune);
+  outline-offset: 3px;
+}
+
+/* Étiquettes (kickers) façon « tag » anrh.fr */
+body .kicker,
+body .page-hero__kicker,
+body .home-hero__brand,
+body .home-nouveautes__kicker,
+body .home-story__kicker,
+body .home-trust__kicker,
+body .home-explore__kicker,
+body .home-strip__kicker,
+body .home-newsletter__kicker,
+body .mega-menu__kicker {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--anrh-lilas);
+  color: var(--anrh-prune);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ---------- Boutons ---------- */
+
+body .btn,
+body button.btn,
+body input[type="submit"].btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.6rem 0.55rem 1.4rem;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Pastille ronde avec flèche (motif signature des boutons anrh.fr) */
+body .btn--primary::after,
+body .btn--outline::after,
+body .btn--accent::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--anrh-aubergine)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / 16px no-repeat;
+  transition: transform 0.3s ease, background-color 0.2s ease;
+}
+
+body .btn:hover::after {
+  transform: translateX(3px);
+}
+
+body .btn--primary,
+body .btn--accent {
+  background: var(--anrh-prune);
+  color: #fff;
+}
+
+body .btn--primary:hover,
+body .btn--primary:focus-visible,
+body .btn--accent:hover,
+body .btn--accent:focus-visible {
+  background: var(--anrh-aubergine);
+  color: #fff;
+  box-shadow: var(--anrh-glow);
+}
+
+body .btn--primary:hover::after,
+body .btn--accent:hover::after {
+  background-color: var(--anrh-prune);
+}
+
+body .btn--outline,
+body .btn--ghost {
+  background: var(--anrh-lilas);
+  color: var(--anrh-prune);
+  border: 0;
+}
+
+body .btn--outline::after {
+  background-color: var(--anrh-prune);
+}
+
+body .btn--outline:hover,
+body .btn--outline:focus-visible,
+body .btn--ghost:hover {
+  background: var(--anrh-lilas);
+  color: var(--anrh-prune);
+  box-shadow: var(--anrh-glow-soft);
+}
+
+body .btn--ghost,
+body .btn--sm {
+  padding: 0.45rem 1.1rem;
+  min-height: 40px;
+  font-size: 0.9rem;
+}
+
+body .btn--sm::after {
+  width: 24px;
+  height: 24px;
+  background-size: 13px;
+}
+
+body .btn--block {
+  justify-content: space-between;
+}
+
+body .btn--outline-light {
+  background: #fff;
+  color: var(--anrh-aubergine);
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+body .text-link,
+body .section__link,
+body .home-story__text-link {
+  color: var(--anrh-prune);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* ---------- Formulaires ---------- */
+
+body input[type="text"],
+body input[type="email"],
+body input[type="search"],
+body input[type="tel"],
+body input[type="password"],
+body input[type="number"],
+body select,
+body textarea {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--anrh-aubergine);
+  font-family: var(--font-body);
+}
+
+body input:focus,
+body select:focus,
+body textarea:focus {
+  border-color: var(--anrh-prune);
+  box-shadow: 0 0 0 3px rgba(145, 59, 131, 0.15);
+  outline: none;
+}
+
+/* ---------- En-tête ---------- */
+
+body .site-header {
+  background: #fff;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+body .site-header.is-scrolled {
+  box-shadow: 0 6px 24px rgba(87, 54, 86, 0.1);
+}
+
+body .site-header__bar--tools {
+  padding: 1rem 0 0.75rem;
+}
+
+body .site-header__brand .custom-logo {
+  max-height: 64px;
+  width: auto;
+}
+
+body .header-search__field {
+  background: var(--anrh-lilas);
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+body .header-search__field:focus-within {
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--anrh-prune);
+}
+
+body .site-header__account {
+  color: var(--anrh-aubergine);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+
+body .site-header__account:hover {
+  color: var(--anrh-prune);
+  background: var(--anrh-lilas);
+}
+
+body .site-header__cta.btn {
+  min-height: 44px;
+}
+
+body .site-header__cart-count {
+  background: var(--anrh-jaune);
+  color: var(--anrh-aubergine);
+  font-weight: 700;
+}
+
+body .site-header__bar--nav {
+  border-top: 0;
+  background: transparent;
+}
+
+body .site-nav__list > li > a,
+body .site-nav__list > li > .nav-item__row > a {
+  color: var(--anrh-aubergine);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body .site-nav__list > li > a:hover,
+body .site-nav__list > li > .nav-item__row > a:hover,
+body .site-nav__list > li.current-menu-item > a,
+body .site-nav__list > li.current-menu-ancestor > a,
+body .site-nav__list > li.current-menu-item > .nav-item__row > a,
+body .site-nav__list > li.current-menu-ancestor > .nav-item__row > a {
+  color: var(--anrh-prune);
+}
+
+body .site-nav__list > li > a::after,
+body .site-nav__list > li > .nav-item__row > a::after {
+  background: var(--anrh-prune);
+  height: 3px;
+  border-radius: 3px;
+}
+
+body .site-nav__sub,
+body .mega-menu,
+body .mega-menu__panel {
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 48px rgba(87, 54, 86, 0.16);
+}
+
+body .nav-toggle__bar {
+  background: var(--anrh-aubergine);
+}
+
+/* Fil d'Ariane */
+body .breadcrumbs,
+body .breadcrumbs a {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+body .breadcrumbs a:hover {
+  color: var(--anrh-prune);
+}
+
+/* ---------- Sections & aplats ---------- */
+
+body .section-header__lead,
+body .page-hero__lead,
+body .home-hero__lead {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+/* Hero accueil : bloc lilas arrondi, image en carte */
+body .home-hero {
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+  background: transparent;
+}
+
+body .home-hero__grid {
+  position: relative;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--radius-xl);
+  background: var(--anrh-lilas);
+  overflow: hidden;
+}
+
+/* Triangles du logo ANRH en motif discret */
+body .home-hero__grid::before {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 220px;
+  height: 220px;
+  background: var(--anrh-rose);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+body .home-hero__copy,
+body .home-hero__visual {
+  position: relative;
+  z-index: 1;
+}
+
+body .home-hero__title {
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  color: var(--anrh-aubergine);
+}
+
+body .home-hero__visual,
+body .home-hero-slider__viewport,
+body .home-hero-slider__slide img {
+  border-radius: var(--radius-lg);
+}
+
+body .home-hero-slider__viewport {
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(87, 54, 86, 0.18);
+}
+
+body .home-hero-slider__nav {
+  background: #fff;
+  color: var(--anrh-aubergine);
+  border-radius: 50%;
+  border: 0;
+}
+
+body .home-hero-slider__nav:hover {
+  background: var(--anrh-prune);
+  color: #fff;
+}
+
+body .home-hero-slider__dot {
+  background: rgba(87, 54, 86, 0.25);
+}
+
+body .home-hero-slider__dot.is-active {
+  background: var(--anrh-prune);
+}
+
+body .home-hero__for li {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--anrh-aubergine);
+  font-weight: 700;
+}
+
+body .home-hero__links a {
+  color: var(--anrh-prune);
+  font-weight: 700;
+}
+
+/* Nouveautés : aplat vert clair */
+body .home-nouveautes {
+  background: transparent;
+}
+
+body .home-nouveautes__inner {
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: var(--radius-xl);
+  background: var(--anrh-vert-clair);
+}
+
+body .home-nouveautes__kicker {
+  background: #fff;
+  color: var(--anrh-aubergine);
+}
+
+/* Histoire : blanc, chapitres en cartes */
+body .home-story__chapter {
+  border-radius: var(--radius-lg);
+}
+
+/* Explorer le catalogue : tuiles colorées en rotation */
+body .home-explore__item {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--anrh-lilas);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body .home-explore__item:nth-child(5n + 2) { background: var(--anrh-vert-clair); }
+body .home-explore__item:nth-child(5n + 3) { background: var(--anrh-rose); }
+body .home-explore__item:nth-child(5n + 4) { background: var(--anrh-turquoise); }
+body .home-explore__item:nth-child(5n + 5) { background: #ffe5ad; }
+
+body .home-explore__item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--anrh-glow-soft);
+}
+
+body .home-explore__name {
+  color: var(--anrh-aubergine);
+  font-weight: 700;
+}
+
+body .home-explore__go {
+  background: var(--anrh-aubergine);
+  color: #fff;
+  border-radius: 50%;
+}
+
+body .home-explore__spotlight {
+  border-radius: var(--radius-lg);
+}
+
+/* Bandeau « Qui est l'ANRH » : aubergine plein */
+body .home-strip,
+body .home-strip--epure {
+  background: transparent;
+  border: 0;
+}
+
+body .home-strip__inner {
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--anrh-aubergine);
+  color: #fff;
+}
+
+body .home-strip__title,
+body .home-strip__brand,
+body .home-strip__explain,
+body .home-strip__local,
+body .home-strip__link-note {
+  color: #fff;
+}
+
+body .home-strip__kicker {
+  background: var(--anrh-prune);
+  color: #fff;
+}
+
+body .home-strip__accent {
+  color: var(--anrh-jaune);
+  font-weight: 700;
+}
+
+body .home-strip__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.6rem 0.55rem 1.4rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--anrh-aubergine);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body .home-strip__link:hover {
+  color: var(--anrh-aubergine);
+  box-shadow: 0 0 32px rgba(255, 255, 255, 0.35);
+}
+
+body .home-strip__link-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--anrh-prune);
+  color: #fff;
+}
+
+/* Logos clients / partenaires */
+body .home-trust {
+  background: transparent;
+}
+
+body .home-trust__viewport,
+body .home-trust__partners-wrap {
+  border-radius: var(--radius-lg);
+}
+
+/* Newsletter : aplat jaune, comme « Restez informé ! » */
+body .home-newsletter {
+  background: transparent;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+body .home-newsletter__inner {
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--anrh-jaune);
+  color: var(--anrh-aubergine);
+}
+
+body .home-newsletter__title,
+body .home-newsletter__text,
+body .home-newsletter__consent {
+  color: var(--anrh-aubergine);
+}
+
+body .home-newsletter__kicker {
+  background: #fff;
+  color: var(--anrh-aubergine);
+}
+
+body .home-newsletter__input {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  min-height: 48px;
+  padding-inline: 1.25rem;
+}
+
+/* En-tête de page intérieure : bloc lilas arrondi */
+body .page-hero,
+body .page-hero--epure {
+  background: transparent;
+  border: 0;
+  padding: clamp(1rem, 2vw, 1.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+
+body .page-hero__inner {
+  position: relative;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border-radius: var(--radius-xl);
+  background: var(--anrh-lilas);
+  overflow: hidden;
+}
+
+body .page-hero__inner::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 160px;
+  height: 160px;
+  background: var(--anrh-rose);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  pointer-events: none;
+}
+
+body .page-hero__title {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Cartes produit ---------- */
+
+body .product-card {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--color-border);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+body .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--anrh-glow-soft);
+}
+
+body .product-card__media {
+  background: var(--anrh-lilas);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+body .product-card__title,
+body .product-card__title a {
+  color: var(--anrh-aubergine);
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
+body .product-card__title a:hover {
+  color: var(--anrh-prune);
+}
+
+body .product-card__ref {
+  color: var(--color-text-muted);
+}
+
+body .product-card__price {
+  color: var(--anrh-prune);
+  font-weight: 700;
+}
+
+body .product-card__badge {
+  border-radius: var(--radius-pill);
+  background: var(--anrh-jaune);
+  color: var(--anrh-aubergine);
+  font-weight: 700;
+}
+
+body .product-card__badge--promo {
+  background: var(--anrh-orange);
+  color: #fff;
+}
+
+body .product-card__footer {
+  border-top: 1px solid var(--anrh-lilas);
+}
+
+/* Spotlight / mise en avant */
+body .hero-spotlight {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(87, 54, 86, 0.1);
+  overflow: hidden;
+}
+
+body .hero-spotlight__badge {
+  border-radius: var(--radius-pill);
+  background: var(--anrh-prune);
+  color: #fff;
+}
+
+/* Cartes génériques des autres pages */
+body .card,
+body .contact-panel,
+body .account-card,
+body .quote-cart__panel {
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Pied de page anrh.fr ---------- */
+
+body .site-footer {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding: 0;
+  background: var(--anrh-aubergine);
+  color: #fff;
+  border: 0;
+}
+
+body .site-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+body .site-footer a:hover {
+  color: var(--anrh-jaune);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-footer__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3rem);
+  padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.site-footer__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: #fff;
+}
+
+.site-footer__mark svg {
+  width: 40px;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.site-footer__name {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.site-footer__name small {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.site-footer__tagline {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+body .site-footer .site-footer__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--anrh-aubergine);
+  font-weight: 700;
+}
+
+body .site-footer .site-footer__cta:hover {
+  color: var(--anrh-aubergine);
+  text-decoration: none;
+  box-shadow: 0 0 32px rgba(255, 255, 255, 0.3);
+}
+
+.site-footer__cta-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--anrh-prune);
+  color: #fff;
+}
+
+.site-footer__col h2 {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.site-footer__col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.site-footer__col li {
+  font-size: 0.92rem;
+  opacity: 0.92;
+}
+
+.site-footer__legal {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.site-footer__legal-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1.25rem 0 1.5rem;
+  font-size: 0.85rem;
+}
+
+.site-footer__legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-footer__copy {
+  margin: 0;
+  opacity: 0.85;
+}
+
+@media (max-width: 960px) {
+  .site-footer__main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-footer__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body .home-hero__grid,
+  body .home-nouveautes__inner,
+  body .home-strip__inner,
+  body .home-newsletter__inner,
+  body .page-hero__inner {
+    border-radius: var(--radius-lg);
+  }
+
+  body .home-hero__grid::before {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .btn::after,
+  body .product-card,
+  body .home-explore__item {
+    transition: none;
+  }
+
+  body .product-card:hover,
+  body .home-explore__item:hover {
+    transform: none;
+  }
+}
