@@ -268,110 +268,552 @@ body textarea:focus {
   outline: none;
 }
 
-/* ---------- En-tête ---------- */
+/* ---------- En-tête & navigation ---------- */
 
+/* Bloc blanc unique, sans filets entre les barres */
 body .site-header {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 0;
   box-shadow: none;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+/* Flou réservé à l'ordinateur : sur mobile il casserait le tiroir (position fixed) */
+@media (min-width: 992px) and (prefers-reduced-transparency: no-preference) {
+  body .site-header {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  }
 }
 
 body .site-header.is-scrolled {
-  box-shadow: 0 6px 24px rgba(87, 54, 86, 0.1);
+  box-shadow: 0 10px 30px -12px rgba(87, 54, 86, 0.22);
+}
+
+body .site-header__bar--tools,
+body .site-header__bar--nav {
+  background: transparent;
+  border: 0;
 }
 
 body .site-header__bar--tools {
-  padding: 1rem 0 0.75rem;
+  padding: 0.9rem 0 0.4rem;
+  gap: 1rem 1.5rem;
+  transition: padding 0.25s ease;
 }
 
-body .site-header__brand .custom-logo {
-  max-height: 64px;
+body .site-header.is-scrolled .site-header__bar--tools {
+  padding: 0.5rem 0 0.2rem;
+}
+
+body .site-header__brand .custom-logo,
+body .site-header__brand img {
+  max-height: 58px;
   width: auto;
+  transition: max-height 0.25s ease;
+}
+
+body .site-header.is-scrolled .site-header__brand .custom-logo,
+body .site-header.is-scrolled .site-header__brand img {
+  max-height: 44px;
+}
+
+/* Recherche : pilule lilas centrale */
+body .header-search {
+  flex: 1 1 auto;
+  max-width: 520px;
+  margin-inline: auto;
 }
 
 body .header-search__field {
+  min-height: 46px;
+  padding-inline: 0.5rem 0.75rem;
   background: var(--anrh-lilas);
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body .header-search__field:hover {
+  border-color: #dcc7e3;
 }
 
 body .header-search__field:focus-within {
   background: #fff;
-  box-shadow: 0 0 0 2px var(--anrh-prune);
+  border-color: var(--anrh-prune);
+  box-shadow: 0 0 0 4px rgba(145, 59, 131, 0.12);
 }
 
-body .site-header__account {
+body .header-search__input,
+body .header-search__input:focus {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--anrh-aubergine);
-  font-weight: 700;
-  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
 }
 
-body .site-header__account:hover {
+body .header-search__input::placeholder {
+  color: #8a7189;
+}
+
+body .header-search__icon {
   color: var(--anrh-prune);
-  background: var(--anrh-lilas);
 }
 
-body .site-header__cta.btn {
+body .header-search__dropdown {
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px -12px rgba(87, 54, 86, 0.3);
+  overflow: hidden;
+}
+
+/* Compte : lien discret avec icône */
+body .site-header__account,
+body .account-menu__toggle.site-header__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--anrh-aubergine);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-body .site-header__cart-count {
+body a.site-header__account::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body .site-header__account:hover,
+body .site-header__account:focus-visible,
+body .account-menu.is-open .account-menu__toggle {
+  background: var(--anrh-lilas);
+  color: var(--anrh-prune);
+}
+
+body .account-menu__panel {
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px -12px rgba(87, 54, 86, 0.3);
+}
+
+body .account-menu__link {
+  border-radius: 12px;
+}
+
+body .account-menu__link:hover {
+  background: var(--anrh-lilas);
+  color: var(--anrh-prune);
+}
+
+/* Panier : pilule prune avec icône sac et compteur jaune */
+body .site-header__cta.btn {
+  position: relative;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.5rem 1.2rem 0.5rem 1rem;
+  font-size: 0.95rem;
+}
+
+body .site-header__cta.btn::after {
+  display: none;
+}
+
+body .site-header__cta.btn::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body .site-header__cart-count:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
   background: var(--anrh-jaune);
   color: var(--anrh-aubergine);
+  font-size: 0.75rem;
   font-weight: 700;
+  line-height: 1;
 }
 
+/* Barre de liens */
 body .site-header__bar--nav {
-  border-top: 0;
-  background: transparent;
+  padding: 0.25rem 0 0.7rem;
+  transition: padding 0.25s ease;
 }
 
-body .site-nav__list > li > a,
-body .site-nav__list > li > .nav-item__row > a {
-  color: var(--anrh-aubergine);
-  font-family: var(--font-body);
-  font-size: 0.98rem;
+body .site-header.is-scrolled .site-header__bar--nav {
+  padding-bottom: 0.45rem;
+}
+
+@media (min-width: 992px) {
+  body .site-nav__list,
+  body .site-nav .menu {
+    justify-content: flex-start;
+    gap: 0.25rem;
+  }
+
+  body .site-header .site-nav .nav-link {
+    position: relative;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    color: var(--anrh-aubergine);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  body .site-header .site-nav .nav-link:hover,
+  body .site-header .site-nav .nav-link:focus-visible,
+  body .site-header .site-nav__list > li:hover > .nav-item__row > .nav-link,
+  body .site-header .site-nav__list > li.is-open > .nav-item__row > .nav-link {
+    background: var(--anrh-lilas);
+    color: var(--anrh-prune);
+  }
+
+  /* Page en cours : pastille prune pleine */
+  body .site-header .site-nav__list > li.current-menu-item > .nav-item__row > .nav-link,
+  body .site-header .site-nav__list > li.current-menu-ancestor > .nav-item__row > .nav-link,
+  body .site-header .site-nav__list > li.current_page_item > .nav-item__row > .nav-link {
+    background: var(--anrh-aubergine);
+    color: #fff;
+  }
+
+  /* Chevron fin qui pivote à l'ouverture */
+  body .site-header .site-nav .nav-link--parent::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: -3px 0 0 0.45rem;
+    border: 0;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    opacity: 0.7;
+    transform: rotate(45deg);
+    transition: transform 0.25s ease, margin 0.25s ease;
+  }
+
+  body .site-header .site-nav__list > li:hover > .nav-item__row > .nav-link--parent::after,
+  body .site-header .site-nav__list > li.is-open > .nav-item__row > .nav-link--parent::after {
+    margin-top: 3px;
+    transform: rotate(-135deg);
+  }
+
+  /* Sous-menus classiques : carte arrondie */
+  body .site-header .site-nav .sub-menu {
+    min-width: 240px;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 24px 60px -12px rgba(87, 54, 86, 0.3);
+  }
+
+  body .site-header .site-nav .sub-menu .nav-link {
+    display: flex;
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 400;
+  }
+
+  body .site-header .site-nav .sub-menu .nav-link:hover {
+    background: var(--anrh-lilas);
+    color: var(--anrh-prune);
+  }
+}
+
+/* Méga-menu catalogue : grande carte arrondie */
+body .mega-menu {
+  padding-top: 0.6rem;
+}
+
+body .mega-menu__shell {
+  border: 0;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 30px 80px -20px rgba(87, 54, 86, 0.35);
+}
+
+body .mega-menu__toolbar {
+  padding: 1.4rem 1.75rem;
+  background: var(--anrh-lilas);
+  border-bottom: 0;
+}
+
+body .mega-menu__kicker {
+  margin-bottom: 0.5rem;
+  background: #fff;
+  font-size: 0.72rem;
+}
+
+body .mega-menu__headline {
+  font-size: 1.4rem;
+}
+
+body .mega-menu__headline-main,
+body .mega-menu__headline-accent {
+  font-family: var(--font-title);
+  font-style: normal;
   font-weight: 700;
-  text-transform: none;
-  letter-spacing: 0;
+  color: var(--anrh-aubergine);
 }
 
-body .site-nav__list > li > a:hover,
-body .site-nav__list > li > .nav-item__row > a:hover,
-body .site-nav__list > li.current-menu-item > a,
-body .site-nav__list > li.current-menu-ancestor > a,
-body .site-nav__list > li.current-menu-item > .nav-item__row > a,
-body .site-nav__list > li.current-menu-ancestor > .nav-item__row > a {
+body .mega-menu__headline-accent {
   color: var(--anrh-prune);
 }
 
-body .site-nav__list > li > a::after,
-body .site-nav__list > li > .nav-item__row > a::after {
-  background: var(--anrh-prune);
-  height: 3px;
-  border-radius: 3px;
+body .mega-menu__catalogue-link.btn {
+  min-height: 44px;
+  font-size: 0.9rem;
 }
 
-body .site-nav__sub,
-body .mega-menu,
-body .mega-menu__panel {
+body .mega-menu__grid {
+  gap: 0.5rem 1rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+body .mega-menu__col {
   border: 0;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 18px 48px rgba(87, 54, 86, 0.16);
+  border-radius: 16px;
+  padding: 0.6rem;
+  transition: background-color 0.2s ease;
 }
 
-body .nav-toggle__bar {
-  background: var(--anrh-aubergine);
+body .mega-menu__col:hover {
+  background: #faf6fb;
 }
 
-/* Fil d'Ariane */
-body .breadcrumbs,
-body .breadcrumbs a {
-  color: var(--color-text-muted);
+body .mega-menu__parent,
+body .mega-menu__parent--desktop {
+  margin: 0 0 0.35rem;
+  padding: 0 0.5rem 0.4rem;
+  border-bottom: 0;
+  font-size: 0.95rem;
+}
+
+body .mega-menu__parent a,
+body .mega-menu__parent--desktop a {
+  color: var(--anrh-aubergine);
+}
+
+body .mega-menu__parent a:hover,
+body .mega-menu__parent--desktop a:hover {
+  color: var(--anrh-prune);
+}
+
+body .mega-menu__children--desktop {
+  padding: 0;
+}
+
+body .mega-menu__children a {
+  padding: 0.42rem 0.5rem;
+  border-radius: 10px;
   font-size: 0.85rem;
+  color: #6e5a6d;
 }
 
-body .breadcrumbs a:hover {
+body .mega-menu__children a::before {
+  display: none;
+}
+
+body .mega-menu__children a:hover,
+body .mega-menu__children a:focus-visible {
+  background: var(--anrh-lilas);
+  color: var(--anrh-prune);
+  box-shadow: none;
+}
+
+/* Mobile & tablette : tiroir soigné */
+@media (max-width: 991px) {
+  body .site-header__bar--tools {
+    padding: 0.6rem 0;
+  }
+
+  body .site-header__bar--nav {
+    padding: 0;
+  }
+
+  body .site-header__brand .custom-logo,
+  body .site-header__brand img,
+  body .site-header.is-scrolled .site-header__brand .custom-logo,
+  body .site-header.is-scrolled .site-header__brand img {
+    max-height: 40px;
+  }
+
+  body .site-header__account {
+    min-height: 42px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  body .site-header__cta.btn {
+    min-height: 42px;
+    padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  body .nav-toggle {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--anrh-lilas);
+  }
+
+  body .nav-toggle[aria-expanded="true"] {
+    background: var(--anrh-aubergine);
+  }
+
+  body .nav-toggle[aria-expanded="true"] .nav-toggle__bar {
+    background: #fff;
+  }
+
+  body .nav-toggle__bar {
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--anrh-aubergine);
+  }
+
+  body .nav-backdrop {
+    background: rgba(87, 54, 86, 0.35);
+    backdrop-filter: blur(3px);
+  }
+
+  body .site-nav {
+    background: #fff;
+    border-top: 0;
+    border-radius: 24px 0 0 0;
+    box-shadow: -20px 0 60px rgba(87, 54, 86, 0.2);
+  }
+
+  body .site-nav__list,
+  body .site-nav .menu {
+    padding: 1rem 1rem 2rem;
+    gap: 0.35rem;
+  }
+
+  body .site-nav__list > li,
+  body .site-nav .menu > li {
+    border-bottom: 0;
+  }
+
+  body .site-header .site-nav .nav-link {
+    padding: 0.95rem 1.1rem;
+    border-left: 0;
+    border-radius: 16px;
+    color: var(--anrh-aubergine);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  body .site-header .site-nav .nav-link:hover,
+  body .site-header .site-nav .nav-link:focus-visible,
+  body .menu-item--dropdown.is-open > .nav-item__row .nav-link,
+  body .menu-item-has-children.is-open > .nav-item__row .nav-link,
+  body .menu-item--mega.is-open > .nav-item__row .nav-link {
+    background: var(--anrh-lilas);
+    color: var(--anrh-prune);
+  }
+
+  body .site-nav__list > li.current-menu-item > .nav-item__row > .nav-link {
+    background: var(--anrh-aubergine);
+    color: #fff;
+  }
+
+  body .nav-dropdown-toggle {
+    width: 44px;
+    height: 44px;
+    margin: auto 0.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--anrh-lilas);
+    color: var(--anrh-prune);
+  }
+
+  body .site-nav .sub-menu,
+  body .site-nav__sub {
+    margin: 0.25rem 0 0.5rem;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 0;
+    background: transparent;
+  }
+
+  body .site-nav .sub-menu .nav-link {
+    font-size: 0.95rem;
+    font-weight: 400;
+  }
+
+  body .mega-menu {
+    padding-top: 0;
+  }
+
+  body .mega-menu__shell {
+    border-radius: 20px;
+    box-shadow: none;
+    background: #faf6fb;
+  }
+
+  body .mega-menu__toolbar {
+    padding: 1rem;
+    border-radius: 20px 20px 0 0;
+  }
+
+  body .mega-menu__details summary,
+  body .mega-menu__parent {
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+  }
+
+  body .mega-menu__children a {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Fil d'Ariane : discret, sans filet */
+body .breadcrumb {
+  padding: 0.6rem 0 0;
+  border-bottom: 0;
+}
+
+body .breadcrumb__list {
+  font-size: 0.82rem;
+  color: #8a7189;
+}
+
+body .breadcrumb__link {
+  color: #8a7189;
+  font-weight: 400;
+}
+
+body .breadcrumb__link:hover {
   color: var(--anrh-prune);
 }
 
