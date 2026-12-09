@@ -15,6 +15,10 @@ on:
         description: 'Renvoyer aussi plugins, médias et thèmes par défaut'
         type: boolean
         default: false
+      sync_wp_root:
+        description: 'Renvoyer les fichiers racine de WordPress (après mise à jour du cœur dans le dépôt)'
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-prod-ovh
@@ -167,6 +171,20 @@ jobs:
           rm -f deploy-bundle/purge-prod-products.php
 
           echo "REMOTE_DIR=pub.anrh.fr/" >> $GITHUB_ENV
+
+      - name: Renvoyer les fichiers racine de WordPress (manuel)
+        if: github.event_name == 'workflow_dispatch' && inputs.sync_wp_root
+        env:
+          FTP_SERVER: ${{ secrets.OVH_FTP_SERVER }}
+          FTP_USER: ${{ secrets.OVH_FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.OVH_FTP_PASSWORD }}
+        run: |
+          grep -q "wp_version = " wp-includes/version.php
+          grep "wp_version = " wp-includes/version.php
+          files=$(ls *.php | grep -v '^wp-config' | xargs)
+          echo "Envoi : $files"
+          sudo apt-get install -y -qq lftp >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp)
+          lftp -c "set ftp:ssl-allow true; set ssl:verify-certificate no; open -u ${FTP_USER},${FTP_PASS} ${FTP_SERVER}; cd ${REMOTE_DIR}; mput $files; bye"
 
       - name: Déployer sur OVH (FTP - prod - thème et config)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
