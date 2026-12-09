@@ -924,3 +924,35 @@ body .site-footer .site-footer__cta:hover {
     transform: none;
   }
 }
+
+/* ---------- Fluidité ---------- */
+
+/* Le haut de page s'affiche tout de suite, sans attendre le JavaScript */
+body .home-hero[data-animate],
+body .page-hero[data-animate],
+body main > [data-animate]:first-child {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Apparitions au défilement plus courtes et plus discrètes */
+@media (prefers-reduced-motion: no-preference) {
+  body [data-animate] {
+    transform: translateY(10px);
+    transition:
+      opacity 0.35s ease-out,
+      transform 0.35s ease-out;
+  }
+
+  body .btn:hover {
+    transform: none;
+  }
+}
+
+/* Le navigateur saute le rendu des sections hors écran */
+body .home-main > section:nth-child(n + 4),
+body .site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}

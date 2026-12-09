@@ -4,11 +4,21 @@ on:
   push:
     branches:
       - master
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '*.sql'
+      - 'bin/**'
   workflow_dispatch:
+    inputs:
+      sync_assets:
+        description: 'Renvoyer aussi plugins, médias et thèmes par défaut'
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-prod-ovh
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate:
@@ -49,21 +59,18 @@ jobs:
             exit 1
           fi
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Cache Composer
+        uses: actions/cache@v4
         with:
-          node-version: '20'
-
-      - name: Build JS theme (Vite)
-        working-directory: wp-content/themes/anrhpub_theme
-        run: |
-          npm install
-          npm run build || python bin/build-main-js.py
+          path: |
+            ~/.cache/composer
+            wp-content/themes/anrhpub_theme/vendor
+          key: composer-${{ runner.os }}-${{ hashFiles('wp-content/themes/anrhpub_theme/composer.json') }}
 
       - name: PHPUnit (B2B, panier, devis)
         working-directory: wp-content/themes/anrhpub_theme
         run: |
-          composer install --no-interaction --prefer-dist
+          composer install --no-interaction --prefer-dist --no-progress
           composer test
 
   deploy:
@@ -74,10 +81,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Changements lourds (plugins, médias, thèmes par défaut) ?
+        id: changes
+        if: github.event_name == 'push'
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            assets:
+              - 'wp-content/plugins/**'
+              - 'wp-content/uploads/**'
+              - 'wp-content/themes/twenty*/**'
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('wp-content/themes/anrhpub_theme/package.json') }}
 
       - name: Préparer le bundle de déploiement (prod)
         env:
@@ -93,7 +117,7 @@ jobs:
           fi
 
           cd wp-content/themes/anrhpub_theme
-          npm install
+          npm install --prefer-offline --no-audit --no-fund
           npm run build || python bin/build-main-js.py
           cd ../../..
 
@@ -101,8 +125,9 @@ jobs:
 
           mkdir -p deploy-bundle/wp-content/themes
           mkdir -p deploy-bundle/wp-content/mu-plugins
-          mkdir -p deploy-bundle/wp-content/uploads
-          mkdir -p deploy-bundle/wp-content/plugins
+          mkdir -p deploy-assets/wp-content/themes
+          mkdir -p deploy-assets/wp-content/uploads
+          mkdir -p deploy-assets/wp-content/plugins
 
           cp wp-config.php deploy-bundle/
 
@@ -120,16 +145,18 @@ jobs:
           for theme_dir in wp-content/themes/*/; do
             [ -d "$theme_dir" ] || continue
             theme_name=$(basename "$theme_dir")
-            mkdir -p "deploy-bundle/wp-content/themes/$theme_name"
             if [ "$theme_name" = "anrhpub_theme" ]; then
-              rsync -a --exclude='bin/' --exclude='tools/' --exclude='tests/' --exclude='vendor/' --exclude='node_modules/' "${theme_dir}/" "deploy-bundle/wp-content/themes/$theme_name/"
+              mkdir -p "deploy-bundle/wp-content/themes/$theme_name"
+              rsync -a --exclude='bin/' --exclude='tools/' --exclude='tests/' --exclude='vendor/' --exclude='node_modules/' --exclude='assets/js/src/' --exclude='package*.json' --exclude='composer.*' --exclude='phpunit*' --exclude='vite.config.*' "${theme_dir}/" "deploy-bundle/wp-content/themes/$theme_name/"
             else
-              cp -r "${theme_dir}." "deploy-bundle/wp-content/themes/$theme_name/"
+              mkdir -p "deploy-assets/wp-content/themes/$theme_name"
+              cp -r "${theme_dir}." "deploy-assets/wp-content/themes/$theme_name/"
             fi
           done
 
-          cp -r wp-content/uploads/* deploy-bundle/wp-content/uploads/ 2>/dev/null || true
-          cp -r wp-content/plugins/* deploy-bundle/wp-content/plugins/
+          cp -r wp-content/uploads/* deploy-assets/wp-content/uploads/ 2>/dev/null || true
+          cp -r wp-content/plugins/* deploy-assets/wp-content/plugins/
+          echo "Fichiers cœur : $(find deploy-bundle -type f | wc -l) — fichiers lourds : $(find deploy-assets -type f | wc -l)"
 
           # Ne jamais embarquer le verrou / outils staging en prod
           rm -f deploy-bundle/wp-content/mu-plugins/anrh-staging-gate.php
@@ -140,7 +167,7 @@ jobs:
 
           echo "REMOTE_DIR=pub.anrh.fr/" >> $GITHUB_ENV
 
-      - name: Déployer sur OVH (FTP - prod)
+      - name: Déployer sur OVH (FTP - prod - thème et config)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
           server: ${{ secrets.OVH_FTP_SERVER }}
@@ -148,8 +175,23 @@ jobs:
           password: ${{ secrets.OVH_FTP_PASSWORD }}
           local-dir: deploy-bundle/
           server-dir: ${{ env.REMOTE_DIR }}
-          state-name: ovh-pub-anrh-fr-prod
+          state-name: ovh-pub-anrh-fr-prod-core
           log-level: minimal
+          timeout: 120000
+
+      - name: Déployer sur OVH (FTP - prod - plugins, médias, thèmes par défaut)
+        if: steps.changes.outputs.assets == 'true' || (github.event_name == 'workflow_dispatch' && inputs.sync_assets)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ secrets.OVH_FTP_SERVER }}
+          username: ${{ secrets.OVH_FTP_USERNAME }}
+          password: ${{ secrets.OVH_FTP_PASSWORD }}
+          local-dir: deploy-assets/
+          server-dir: ${{ env.REMOTE_DIR }}
+          state-name: ovh-pub-anrh-fr-prod-assets
+          log-level: minimal
+          timeout: 120000
+
 
       - name: Retirer le verrou staging restant sur prod (FTP)
         env:

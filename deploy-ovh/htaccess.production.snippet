@@ -19,6 +19,29 @@ Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 # Indexation autorisée en prod — ne PAS mettre noindex ici
 </IfModule>
 
+# Performance : compression + cache navigateur
+# (CSS/JS du thème sont versionnés ?ver=, donc un cache long est sans risque)
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json application/xml image/svg+xml font/ttf
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType image/x-icon "access plus 1 month"
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(css|js|woff2)$">
+Header set Cache-Control "public, max-age=31536000"
+</FilesMatch>
+</IfModule>
+
 # Protéger les fichiers sensibles
 <FilesMatch "^(wp-config\.php|\.htaccess|\.env)">
 	<IfModule mod_authz_core.c>
