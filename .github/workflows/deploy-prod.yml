@@ -135,7 +135,8 @@ jobs:
           cp deploy-ovh/htaccess.production.snippet deploy-bundle/.htaccess
           cp deploy-ovh/robots.production.txt deploy-bundle/robots.txt
 
-          cp *.php deploy-bundle/
+          # Cœur WordPress (wp-settings.php, wp-load.php…) jamais envoyé : le serveur
+          # se met à jour seul et des fichiers racine plus anciens le font planter.
 
           # Durcissement production
           cp wp-content/mu-plugins/anrh-production-hardening.php deploy-bundle/wp-content/mu-plugins/

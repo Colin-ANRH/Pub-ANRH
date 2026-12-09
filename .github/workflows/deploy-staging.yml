@@ -139,7 +139,8 @@ jobs:
           cp deploy-ovh/robots.staging.txt deploy-bundle/robots.txt
           cp deploy-ovh/staging-health.php deploy-bundle/staging-health.php
 
-          cp *.php deploy-bundle/
+          # Cœur WordPress (wp-settings.php, wp-load.php…) jamais envoyé : le serveur
+          # se met à jour seul et des fichiers racine plus anciens le font planter.
 
           # Verrou staging (absent en prod)
           cp wp-content/mu-plugins/anrh-staging-gate.php deploy-bundle/wp-content/mu-plugins/
@@ -177,7 +178,7 @@ jobs:
           password: ${{ secrets.OVH_FTP_PASSWORD }}
           local-dir: deploy-bundle/
           server-dir: ${{ env.REMOTE_DIR }}
-          state-name: ovh-staging-pub-core
+          state-name: ovh-staging-pub-theme
           log-level: minimal
           timeout: 120000
 
@@ -204,6 +205,8 @@ jobs:
           curl -s -o /dev/null -w "Accueil staging : HTTP %{http_code}\n" --max-time 30 https://staging-pub.anrh.fr/ || true
           sudo apt-get install -y -qq lftp >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp)
           lftp -c "set ftp:ssl-allow true; set ssl:verify-certificate no; open -u ${FTP_USER},${FTP_PASS} ${FTP_SERVER}; get -e staging-pub-php-errors.log -o php-errors.log; bye" 2>/dev/null || true
+          lftp -c "set ftp:ssl-allow true; set ssl:verify-certificate no; open -u ${FTP_USER},${FTP_PASS} ${FTP_SERVER}; get staging-pub/wp-includes/version.php -o server-version.php; bye" 2>/dev/null || true
+          grep -h "^\$wp_version" server-version.php 2>/dev/null | sed 's/^/Version WordPress sur le serveur : /' || true
           if [ -s php-errors.log ]; then
             echo "Dernières erreurs fatales :"
             grep -E "PHP (Fatal|Parse) error" php-errors.log | tail -n 5 | sed -E 's#/home[^ ]*/staging-pub/#…/#g' || echo "(aucune erreur fatale)"
