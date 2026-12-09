@@ -195,6 +195,22 @@ jobs:
           timeout: 120000
 
 
+      - name: Journal des erreurs PHP (staging)
+        env:
+          FTP_SERVER: ${{ secrets.OVH_FTP_SERVER }}
+          FTP_USER: ${{ secrets.OVH_FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.OVH_FTP_PASSWORD }}
+        run: |
+          curl -s -o /dev/null -w "Accueil staging : HTTP %{http_code}\n" --max-time 30 https://staging-pub.anrh.fr/ || true
+          sudo apt-get install -y -qq lftp >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp)
+          lftp -c "set ftp:ssl-allow true; set ssl:verify-certificate no; open -u ${FTP_USER},${FTP_PASS} ${FTP_SERVER}; get -e staging-pub-php-errors.log -o php-errors.log; bye" 2>/dev/null || true
+          if [ -s php-errors.log ]; then
+            echo "Dernières erreurs fatales :"
+            grep -E "PHP (Fatal|Parse) error" php-errors.log | tail -n 5 | sed -E 's#/home[^ ]*/staging-pub/#…/#g' || echo "(aucune erreur fatale)"
+          else
+            echo "Pas de journal d'erreurs (aucune erreur enregistrée)."
+          fi
+
       - name: Smoke test (FTP OK = succès ; HTTP optionnel)
         run: |
           echo "Déploiement FTP staging-pub/ terminé."

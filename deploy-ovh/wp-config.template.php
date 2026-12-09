@@ -23,9 +23,11 @@ define( 'NONCE_SALT',       ',6jMsYvCv<zN$pAZo0 ay+LXK)sfNx?f(lni~[Zk<0PNh*fAa8R
 
 $table_prefix = 'wp_';
 
-define( 'WP_DEBUG', false );
+// Staging : erreurs PHP journalisées hors du dossier public (jamais affichées).
+define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_DISPLAY', false );
-define( 'WP_DEBUG_LOG', false );
+define( 'WP_DEBUG_LOG', dirname( __DIR__ ) . '/staging-pub-php-errors.log' );
+@ini_set( 'display_errors', '0' );
 define( 'WP_ENVIRONMENT_TYPE', 'staging' );
 
 // URL staging (indépendante de la prod).
