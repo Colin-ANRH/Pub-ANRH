@@ -2,7 +2,8 @@
  * Charte typographique ANRH — Luciole + Neulis Neue (+ Verdana repli)
  * Déposer les fichiers .woff2 dans assets/fonts/ si besoin :
  *   Luciole-Regular.woff2, Luciole-Bold.woff2
- *  */
+ *   NeulisNeue-BlackItalic.woff2 (licence séparée)
+ */
 
 @font-face {
   font-family: "Luciole";
@@ -25,5 +26,17 @@
     url("Luciole-Bold.woff") format("woff");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Neulis Neue";
+  src:
+    local("Neulis Neue Black Italic"),
+    local("NeulisNeue-BlackItalic"),
+    url("NeulisNeue-BlackItalic.woff2") format("woff2"),
+    url("NeulisNeue-BlackItalic.woff") format("woff");
+  font-weight: 900;
+  font-style: italic;
   font-display: swap;
 }

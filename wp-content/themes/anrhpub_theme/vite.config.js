@@ -14,7 +14,7 @@ export default defineConfig({
         inlineDynamicImports: true,
       },
     },
-    minify: true,
+    minify: false,
     sourcemap: false,
   },
 });
