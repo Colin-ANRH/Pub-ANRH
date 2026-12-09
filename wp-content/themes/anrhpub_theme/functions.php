@@ -37,6 +37,7 @@ require_once ANRHPUB_THEME_DIR . '/inc/trust-logos.php';
 require_once ANRHPUB_THEME_DIR . '/inc/home-trust.php';
 require_once ANRHPUB_THEME_DIR . '/inc/home-spotlight.php';
 require_once ANRHPUB_THEME_DIR . '/inc/nav-nouveautes.php';
+require_once ANRHPUB_THEME_DIR . '/inc/mega-nav.php';
 require_once ANRHPUB_THEME_DIR . '/inc/anrh-history.php';
 require_once ANRHPUB_THEME_DIR . '/inc/newsletter.php';
 require_once ANRHPUB_THEME_DIR . '/inc/newsletter-admin.php';

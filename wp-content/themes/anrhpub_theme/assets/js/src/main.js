@@ -1,5 +1,6 @@
 import { initPageLoader } from './page-loader.js';
 import { bootstrapNavigation } from './navigation.js';
+import { initMegaNav } from './megamenu.js';
 import { initScrollAnimations } from './scroll-animations.js';
 import { initCatalogueFilters } from './catalogue-filters.js';
 import { initCatalogueLive } from './catalogue-live.js';
@@ -13,6 +14,7 @@ import { initB2b } from './b2b.js';
 
 initPageLoader();
 bootstrapNavigation();
+initMegaNav();
 
 function initAll() {
   initScrollAnimations();

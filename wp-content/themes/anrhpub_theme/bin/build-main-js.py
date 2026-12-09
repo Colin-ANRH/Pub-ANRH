@@ -14,6 +14,7 @@ ORDER = [
     "constants.js",
     "page-loader.js",
     "navigation.js",
+    "megamenu.js",
     "scroll-animations.js",
     "catalogue-filters.js",
     "catalogue-live.js",
