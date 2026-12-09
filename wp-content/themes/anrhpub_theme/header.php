@@ -9,16 +9,12 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<style id="page-loader-critical">
-		html.is-page-loading{overflow:hidden}
-		.page-loader{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center}
-	</style>
+	<link rel="preload" href="<?php echo esc_url( get_template_directory_uri() . '/assets/fonts/Luciole-Regular.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="<?php echo esc_url( get_template_directory_uri() . '/assets/fonts/Luciole-Bold.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<?php get_template_part( 'template-parts/page', 'loader' ); ?>
-<script>document.documentElement.classList.add('is-page-loading');</script>
 
 <a class="skip-link screen-reader-text" href="#main-content"><?php esc_html_e( 'Aller au contenu', 'anrhpub_theme' ); ?></a>
 
