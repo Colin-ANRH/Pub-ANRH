@@ -152,7 +152,6 @@ function anrhpub_mega_nav_sections() {
 			'items' => array(
 				array( 'icon' => 'pen', 'title' => __( 'Techniques de marquage', 'anrhpub_theme' ), 'desc' => __( 'Sérigraphie, broderie, gravure… choisissez le bon rendu.', 'anrhpub_theme' ), 'url' => home_url( '/marquage/' ) ),
 				array( 'icon' => 'file', 'title' => __( 'Demander un devis', 'anrhpub_theme' ), 'desc' => __( 'Ajoutez des produits au panier et envoyez votre demande.', 'anrhpub_theme' ), 'url' => anrhpub_quote_cart_url() ),
-				array( 'icon' => 'compare', 'title' => __( 'Comparer des produits', 'anrhpub_theme' ), 'desc' => __( 'Mettez plusieurs références côte à côte.', 'anrhpub_theme' ), 'url' => function_exists( 'anrhpub_compare_url' ) ? anrhpub_compare_url() : home_url( '/comparateur/' ) ),
 				array( 'icon' => 'user', 'title' => __( 'Espace client', 'anrhpub_theme' ), 'desc' => __( 'Vos devis, commandes, adresses et favoris.', 'anrhpub_theme' ), 'url' => function_exists( 'anrhpub_account_url' ) ? anrhpub_account_url() : anrhpub_login_url() ),
 			),
 			'card' => array(

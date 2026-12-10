@@ -63,9 +63,6 @@ get_header();
 
 					<div class="product-single__actions">
 						<?php anrhpub_render_favorite_button( get_the_ID(), 'single' ); ?>
-						<button type="button" class="btn btn--outline" data-compare-add data-product-id="<?php echo esc_attr( (string) get_the_ID() ); ?>" data-label-off="<?php esc_attr_e( 'Comparer', 'anrhpub_theme' ); ?>" data-label-on="<?php esc_attr_e( 'Dans le comparateur', 'anrhpub_theme' ); ?>" aria-pressed="false">
-							<span data-compare-label><?php esc_html_e( 'Comparer', 'anrhpub_theme' ); ?></span>
-						</button>
 						<a class="btn btn--outline" href="<?php echo esc_url( anrhpub_quote_cart_url() ); ?>" data-quote-cart-link>
 							<?php esc_html_e( 'Mon panier devis', 'anrhpub_theme' ); ?>
 						</a>

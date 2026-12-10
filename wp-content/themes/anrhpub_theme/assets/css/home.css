@@ -627,12 +627,19 @@
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
-.hp .product-card {
-  border-radius: 22px;
+
+/* Les anciennes règles de l'accueil figeaient les vignettes : on rend l'effet au survol */
+.hp .section--catalogue .product-card__media {
+  border-radius: 18px;
 }
 
-.hp .product-card__media {
-  border-radius: 22px 22px 0 0;
+.home-main.hp .product-card:hover {
+  transform: translateY(-4px);
+}
+
+.home-main.hp .product-card:hover .product-card__img {
+  opacity: 1;
+  transform: scale(1.05);
 }
 
 /* ---------- Engagement ---------- */
@@ -858,7 +865,9 @@
   }
 
   .hp-step:hover,
-  .hp .home-explore__link:hover {
+  .hp .home-explore__link:hover,
+  .home-main.hp .product-card:hover,
+  .home-main.hp .product-card:hover .product-card__img {
     transform: none;
   }
 }

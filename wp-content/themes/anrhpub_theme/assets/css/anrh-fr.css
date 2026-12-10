@@ -1217,50 +1217,87 @@ body .page-hero__title {
 
 /* ---------- Cartes produit ---------- */
 
+/* Une vignette = une image sur fond doux, la référence, le nom, le prix
+   et un seul bouton rond « + » pour ajouter au devis. Toute la carte est cliquable. */
 body .product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.6rem;
   border: 0;
-  border-radius: var(--radius-lg);
+  border-radius: 24px;
   background: #fff;
-  box-shadow: 0 0 0 1px var(--color-border);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(87, 54, 86, 0.08), 0 2px 6px rgba(87, 54, 86, 0.04);
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.28s ease;
+  overflow: visible;
 }
 
 body .product-card:hover {
+  background: #fff;
   transform: translateY(-4px);
-  box-shadow: var(--anrh-glow-soft);
+  box-shadow: 0 0 0 1px rgba(145, 59, 131, 0.18), 0 18px 38px rgba(87, 54, 86, 0.13);
 }
 
 body .product-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 18px;
+  background: #f6f1f7;
+  overflow: hidden;
+}
+
+body .product-card__media-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9%;
+  background: transparent;
+}
+
+body .product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 1;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body .product-card:hover .product-card__img {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+body .product-card__placeholder {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
   background: var(--anrh-lilas);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-}
-
-body .product-card__title,
-body .product-card__title a {
-  color: var(--anrh-aubergine);
+  color: var(--anrh-prune);
   font-family: var(--font-title);
-  font-weight: 700;
-}
-
-body .product-card__title a:hover {
-  color: var(--anrh-prune);
-}
-
-body .product-card__ref {
-  color: var(--color-text-muted);
-}
-
-body .product-card__price {
-  color: var(--anrh-prune);
+  font-size: 2.5rem;
   font-weight: 700;
 }
 
 body .product-card__badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  z-index: 3;
+  padding: 0.3rem 0.65rem;
   border-radius: var(--radius-pill);
   background: var(--anrh-jaune);
   color: var(--anrh-aubergine);
+  font-size: 0.6875rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 body .product-card__badge--promo {
@@ -1268,8 +1305,135 @@ body .product-card__badge--promo {
   color: #fff;
 }
 
+body .product-card .product-favorite {
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(87, 54, 86, 0.12);
+  color: var(--anrh-prune);
+}
+
+body .product-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.95rem 0.5rem 0.35rem;
+}
+
+body .product-card__ref {
+  display: block;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body .product-card__title {
+  margin: 0.3rem 0 0.9rem;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+body .product-card__title a {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--anrh-aubergine);
+  text-decoration: none;
+}
+
+/* Le lien du nom couvre toute la carte */
+body .product-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 24px;
+}
+
+body .product-card__title a:hover {
+  color: var(--anrh-prune);
+}
+
+body .product-card__title a:focus-visible {
+  outline: none;
+}
+
+body .product-card__title a:focus-visible::after {
+  outline: 3px solid var(--anrh-prune);
+  outline-offset: 2px;
+}
+
 body .product-card__footer {
-  border-top: 1px solid var(--anrh-lilas);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+}
+
+body .product-card__pricing {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+body .product-card__price,
+body .product-card__footer .product-card__price {
+  color: var(--anrh-prune);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+body .product-card__price-tiers-hint {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  opacity: 1;
+}
+
+body .product-card__cta,
+body .product-card__footer .product-card__cta {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--anrh-lilas);
+  color: var(--anrh-prune);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+body .product-card:hover .product-card__cta {
+  background: var(--anrh-prune);
+  color: #fff;
+}
+
+body .product-card__cta:hover,
+body .product-card__cta:focus-visible {
+  background: var(--anrh-aubergine);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+body .product-card .product-favorite {
+  z-index: 4;
 }
 
 /* Spotlight / mise en avant */
@@ -1475,6 +1639,8 @@ body .site-footer .site-footer__cta:hover {
   }
 
   body .product-card:hover,
+  body .product-card:hover .product-card__img,
+  body .product-card__cta:hover,
   body .home-explore__item:hover {
     transform: none;
   }

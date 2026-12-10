@@ -239,14 +239,6 @@ function anrhpub_get_account_nav_items() {
 		array( 'type' => 'divider' ),
 	);
 
-	if ( function_exists( 'anrhpub_compare_url' ) ) {
-		$items[] = array(
-			'label'      => __( 'Comparateur', 'anrhpub_theme' ),
-			'url'        => anrhpub_compare_url(),
-			'badge'      => 'compare',
-			'badge_attr' => 'data-compare-badge',
-		);
-	}
 
 	$items[] = array(
 		'label'     => __( 'Mon panier devis', 'anrhpub_theme' ),

@@ -54,6 +54,17 @@ function anrhpub_ensure_compare_page() {
 add_action( 'init', 'anrhpub_ensure_compare_page', 14 );
 
 /**
+ * Le comparateur n'est plus proposé : son ancienne adresse renvoie au catalogue.
+ */
+function anrhpub_redirect_compare_page() {
+	if ( is_page( 'comparateur' ) && function_exists( 'anrhpub_catalogue_url' ) ) {
+		wp_safe_redirect( anrhpub_catalogue_url(), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'anrhpub_redirect_compare_page' );
+
+/**
  * Données produits pour le comparateur (côté serveur).
  *
  * @param int[] $ids Product post IDs (max 4).

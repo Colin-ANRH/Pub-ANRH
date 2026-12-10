@@ -188,11 +188,6 @@ $address_count  = count( anrhpub_get_client_addresses( $client_id ) );
 						</div>
 					</div>
 					<div class="account-tabs__tools">
-						<?php if ( function_exists( 'anrhpub_compare_url' ) ) : ?>
-							<a class="account-tabs__tool-btn account-tabs__tool-btn--outline" href="<?php echo esc_url( anrhpub_compare_url() ); ?>">
-								<?php esc_html_e( 'Comparateur', 'anrhpub_theme' ); ?>
-							</a>
-						<?php endif; ?>
 						<form method="post" action="<?php echo esc_url( anrhpub_account_url() ); ?>" class="account-tabs__logout-form">
 							<?php wp_nonce_field( 'anrhpub_logout' ); ?>
 							<button type="submit" name="anrhpub_logout" value="1" class="account-tabs__tool-btn account-tabs__tool-btn--ghost">
