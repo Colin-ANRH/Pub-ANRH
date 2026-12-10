@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ANRHPUB_THEME_VERSION', '2.50.0' );
+define( 'ANRHPUB_THEME_VERSION', '2.51.0' );
 define( 'ANRHPUB_THEME_DIR', get_template_directory() );
 define( 'ANRHPUB_THEME_URI', get_template_directory_uri() );
 
@@ -270,6 +270,23 @@ function anrhpub_enqueue_home_design() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'anrhpub_enqueue_home_design', 1000 );
+
+/**
+ * Blocs du site : dernière couche, sur toutes les pages (après l'accueil).
+ */
+function anrhpub_enqueue_blocs_design() {
+	$deps = array( 'anrhpub-anrh-fr' );
+	if ( wp_style_is( 'anrhpub-home', 'enqueued' ) ) {
+		$deps[] = 'anrhpub-home';
+	}
+	wp_enqueue_style(
+		'anrhpub-blocs',
+		ANRHPUB_THEME_URI . '/assets/css/blocs.css',
+		$deps,
+		ANRHPUB_THEME_VERSION
+	);
+}
+add_action( 'wp_enqueue_scripts', 'anrhpub_enqueue_blocs_design', 1001 );
 
 /**
  * Default custom logo from bundled asset.
